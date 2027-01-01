@@ -1,0 +1,2894 @@
+#==============================================================================
+#
+# 『モデルビューワ』スクリプトファイル [model.txt]
+# Author : AKIRA TANAKA
+#
+#==============================================================================
+SCRIPT			# この行は絶対消さないこと！
+
+#------------------------------------------------------------------------------
+# テクスチャ数
+#------------------------------------------------------------------------------
+NUM_TEXTURE = 7
+
+#------------------------------------------------------------------------------
+# テクスチャファイル名
+#------------------------------------------------------------------------------
+TEXTURE_FILENAME = data/TEXTURE/sky003.jpg			# [0]空
+TEXTURE_FILENAME = data/TEXTURE/mountain000.png		# [1]山
+TEXTURE_FILENAME = data/TEXTURE/field101.jpg		# [2]地面レンガ
+TEXTURE_FILENAME = data/TEXTURE/river000.jpg		# [3]海
+TEXTURE_FILENAME = data/TEXTURE/wall003.jpg			# [4]壁
+TEXTURE_FILENAME = data/TEXTURE/road.jpg			# [5]道
+TEXTURE_FILENAME = data/TEXTURE/road_mid.jpg		# [6]合流地点の道
+
+#------------------------------------------------------------------------------
+# モデル数
+#------------------------------------------------------------------------------
+NUM_MODEL = 37
+
+#------------------------------------------------------------------------------
+# モデルファイル名
+#------------------------------------------------------------------------------
+MODEL_FILENAME = data/MODEL/Terrain/Terrain.x			# [0]地形
+MODEL_FILENAME = data/MODEL/Building/Church.x			# [1]教会
+MODEL_FILENAME = data/MODEL/Building/ClockTower.x		# [2]時計台
+MODEL_FILENAME = data/MODEL/Building/Station.x			# [3]駅
+MODEL_FILENAME = data/MODEL/Building/port/fence.x		# [4]柵
+MODEL_FILENAME = data/MODEL/Building/port/sanbashi.x	# [5]桟橋
+MODEL_FILENAME = data/MODEL/Building/port/tomariba.x	# [6]とまり場
+MODEL_FILENAME = data/MODEL/Building//Bridge.x			# [7]橋
+MODEL_FILENAME = data/MODEL/Building//Flowerbed.x		# [8]花壇
+MODEL_FILENAME = data/MODEL/Objects//Airship.x			# [9]飛行船
+MODEL_FILENAME = data/MODEL/Building//Bench.x			# [10]ベンチ
+MODEL_FILENAME = data/MODEL/Building//Fountain.x		# [11]噴水
+MODEL_FILENAME = data/MODEL/Building//Streetlight.x		# [12]街頭
+MODEL_FILENAME = data/MODEL/Building//factory.x			# [13]工場
+MODEL_FILENAME = data/MODEL/Building//Box.x				# [14]仮
+MODEL_FILENAME = data/MODEL/Building//shop.x			# [15]便利屋(仮)
+MODEL_FILENAME = data/MODEL/Building/Building_0.x		# [16]家_0
+MODEL_FILENAME = data/MODEL/Building/Building_1.x		# [17]家_1
+MODEL_FILENAME = data/MODEL/Gimmick/whole.x				# [18]ネズミの通路
+MODEL_FILENAME = data/MODEL/Item/GearLarge.x			# [19]ギア大
+MODEL_FILENAME = data/MODEL/Item/GearSmall.x			# [20]ギア小
+MODEL_FILENAME = data/MODEL/Item/GearLargeDificit.x		# [21]はずれギア
+MODEL_FILENAME = data/MODEL/Item/Shaft.x				# [22]シャフト
+MODEL_FILENAME = data/MODEL/Building/blockfence.x		# [23]塀
+MODEL_FILENAME = data/MODEL/Building/ironfence.x		# [24]鉄柵
+MODEL_FILENAME = data/MODEL/Building/grave001.x			# [25]丸墓
+MODEL_FILENAME = data/MODEL/Building/grave002.x			# [26]三角墓
+MODEL_FILENAME = data/MODEL/Building/StationGlass.x		# [27]駅の後ろ
+MODEL_FILENAME = data/MODEL/Gimmick/BronzeStatue99.x	# [28]銅像
+MODEL_FILENAME = data/MODEL/Item/valve.x				# [29]バルブ
+MODEL_FILENAME = data/MODEL/Building/Piano99.x			# [30]ピアノ
+MODEL_FILENAME = data/MODEL/Building/FallenTree.x		# [31]倒木
+MODEL_FILENAME = data/MODEL/Gimmick/BigButton98.x		# [32](人間)
+MODEL_FILENAME = data/MODEL/Gimmick/SmallButton98.x		# [33](ねずみ)
+MODEL_FILENAME = data/MODEL/Building//collisionwall.x	# [34]当たり判定用の透明な壁
+MODEL_FILENAME = data/MODEL/Building//collisionwallyoko.x	# [35]当たり判定用の透明な壁
+MODEL_FILENAME = data/MODEL/Building//collisionshopside.x	# [36]当たり判定用の透明な壁(便利屋横)
+MODEL_FILENAME = data/MODEL/Building//collisionshopbehind.x	# [36]当たり判定用の透明な壁(便利屋後ろ)
+
+#------------------------------------------------------------------------------
+# カメラ情報
+#------------------------------------------------------------------------------
+CAMERASET
+	POS = 0.0 180.0 -720.0			# 視点
+	REF = 0.0 0.0 0.0				# 注視点
+END_CAMERASET
+
+#------------------------------------------------------------------------------
+# ライト情報
+#------------------------------------------------------------------------------
+LIGHTSET
+	DIRECTION = 0.22 -0.87 0.44		# 方向
+	DIFFUSE = 1.0 1.0 1.0			# 拡散光
+END_LIGHTSET
+
+LIGHTSET
+	DIRECTION = -0.18 0.88 -0.44	# 方向
+	DIFFUSE = 0.65 0.65 0.65		# 拡散光
+END_LIGHTSET
+
+LIGHTSET
+	DIRECTION = 0.89 -0.11 0.44		# 方向
+	DIFFUSE = 0.15 0.15 0.15		# 拡散光
+END_LIGHTSET
+
+#------------------------------------------------------------------------------
+# 空情報
+#------------------------------------------------------------------------------
+SKYSET
+	TEXTYPE = 0		# テクスチャのインデックス
+	MOVE = 0.00002	# 移動量
+	SIZE = 6000		# 半径
+	BLOCK  = 15 15 	# 分割数
+END_SKYSET
+
+#------------------------------------------------------------------------------
+# 雲情報
+#------------------------------------------------------------------------------
+
+
+#------------------------------------------------------------------------------
+# 山情報
+#------------------------------------------------------------------------------
+MOUNTAINSET
+	TEXTYPE = 1
+END_MOUNTAINSET
+
+#------------------------------------------------------------------------------
+# 表示する地面の配置情報
+#------------------------------------------------------------------------------
+#--------------------------------------
+# 地面
+#--------------------------------------
+FIELDSET
+	TEXTYPE = 2			# テクスチャの種類
+	POS = 1300 100 -300	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 10 13		# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 2			# テクスチャの種類
+	POS = -1580 100 -300		# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 7 13		# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+#--------------------------------------
+# 歩道
+#--------------------------------------
+#---縦-----------------------------------
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 400 100.1 100	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 15		# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1000 100.1 510	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 6			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1000 100.1 -310	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 6			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類中央
+	POS = 1600 100.1 100	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 15		# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類中央
+	POS = 1600 100.1 -1100	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 9			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類中央
+	POS = 1900 100.1 -300	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 9			# 分割数(Ｘ/Ｚ)
+	SIZE = 80 80		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類中央
+	POS = 2150 100.1 -300	# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 1 9			# 分割数(Ｘ/Ｚ)
+	SIZE = 80 80		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+#---横-----------------------------------
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1325 100.1 800	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 20		# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 700 100.1 455	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 5		# 分割数(Ｘ/Ｚ)
+	SIZE = 80 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1300 100.1 455	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 5		# 分割数(Ｘ/Ｚ)
+	SIZE = 80 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 665 100.1 110	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 4			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 101		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1335 100.1 110	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 4			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 2015 100.1 110	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 7			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 700 100.1 -235	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 5		# 分割数(Ｘ/Ｚ)
+	SIZE = 80 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1300 100.1 -235	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 5		# 分割数(Ｘ/Ｚ)
+	SIZE = 80 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1325 100.1 -580	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 20		# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1415 100.1 -1000	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 3			# 分割数(Ｘ/Ｚ)
+	SIZE = 150 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 5			# テクスチャの種類
+	POS = 1925 100.1 -1520	# 位置
+	ROT = 0 90 0		# 向き
+	BLOCK = 1 8			# 分割数(Ｘ/Ｚ)
+	SIZE = 80 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+#--------------------------------------
+# 海
+#--------------------------------------
+FIELDSET
+	TEXTYPE = 3			# テクスチャの種類
+	POS = 0 0 200		# 位置
+	ROT = 0 0 0			# 向き
+	BLOCK = 46 36		# 分割数(Ｘ/Ｚ)
+	SIZE = 100 100		# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+#--------------------------------------
+# 壁
+#--------------------------------------
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = 300 0 -300		# 位置
+	ROT = 0 0 90			# 向き
+	BLOCK = 1 13			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = 2300 0 -300		# 位置
+	ROT = 0 180 90			# 向き
+	BLOCK = 1 13			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = -880 0 -300		# 位置
+	ROT = 0 180 90			# 向き
+	BLOCK = 1 13			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = -2280 0 -300		# 位置
+	ROT = 0 0 90			# 向き
+	BLOCK = 1 13			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = 1300 0 -1600		# 位置
+	ROT = 90 180 0			# 向き
+	BLOCK = 10 1			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = 1300 0 1000		# 位置
+	ROT = 90 0 0			# 向き
+	BLOCK = 10 1			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = -1580 0 -1600		# 位置
+	ROT = 90 180 0			# 向き
+	BLOCK = 7 1			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+FIELDSET
+	TEXTYPE = 4				# テクスチャの種類
+	POS = -1580 0 1000		# 位置
+	ROT = 90 0 0			# 向き
+	BLOCK = 7 1			# 分割数(Ｘ/Ｚ)
+	SIZE = 200 200			# 大きさ(Ｘ/Ｚ)
+END_FIELDSET
+
+
+#------------------------------------------------------------------------------
+# モデル配置情報
+#------------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+#MODELSET
+#	TYPE = 0	# [0]地形
+#	POS = 0 0 0
+#	ROT = 0 90 0
+#	SHADOW = 0
+#END_MODELSET
+#------------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+# 教会周り
+MODELSET
+	TYPE = 1	# [1]教会
+	POS = 1900 100 475
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 23	# [1]塀
+	POS = 2155 100 460
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 23	# [1]塀
+	POS = 1920 100 700
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 23	# [1]塀
+	POS = 1920 100 220
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 24	# [1]鉄柵
+	POS = 1690 100 610
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 24	# [1]鉄柵
+	POS = 1690 100 310
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 25	# [1]丸墓
+	POS = 1900 100 600
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 25	# [1]丸墓
+	POS = 2035 100 560
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 25	# [1]丸墓
+	POS = 1875 100 330
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 26	# [1]三角墓
+	POS = 1980 100 620
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 26	# [1]三角墓
+	POS = 1945 100 360
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 26	# [1]三角墓
+	POS = 2015 100 325
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 26	# [1]三角墓
+	POS = 2050 100 470
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 26	# [1]三角墓
+	POS = 1850 100 625
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#------------------------------------------------------------------------------
+
+MODELSET
+	TYPE = 2	# [2]時計台
+	POS = 1600 100 110
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---便利屋------------------------------------
+MODELSET
+	TYPE = 15	# [15]便利屋
+	POS = 1450 100 -425
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1500 100 -480
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1515 100 -480
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---駅------------------------------------
+MODELSET
+	TYPE = 3	# [3]駅
+	POS = 1000 100 -1000
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+#MODELSET
+#	TYPE = 27	# [27]駅の後ろ
+#	POS = 573 100 -1000
+#	ROT = 0 270 0
+#	SHADOW = 0
+#END_MODELSET
+
+MODELSET
+	TYPE = 3	# [3]駅
+	POS = -1700 100 -1000
+	ROT = 0 270 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 3	# [3]駅
+	POS = 2080 100 -1000
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---柵------------------------------------
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 310 100 850
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#間隔Z50ずつで並べる
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 310 100 -650
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 340 100 -675
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#間隔X50ずつで並べる
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 690 100 -675
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯0------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 800
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 455
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 110
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 330 100 -580
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯1------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 400 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 400 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯2------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 470 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 470 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 470 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 470 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯3------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 730
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 490
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 420
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 -200
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 -270
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 610 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯4------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 730
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 490
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 420
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 -200
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 -270
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 785 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯5------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 930 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 930 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 930 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 930 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯6------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1000 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1000 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯7------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1070 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1070 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1070 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1070 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯8------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 730
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 490
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 420
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 -200
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 -270
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1210 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯9------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 730
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 490
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 420
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 -200
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 -270
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1385 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---街灯10------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1460 100 -930
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1460 100 -1070
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1530 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯11------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1600 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯12------------------------------------
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1670 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯13------------------------------------
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1770 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1770 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1770 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1770 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1770 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯14------------------------------------
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -1000
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1865 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯15------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1900 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯16------------------------------------
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -1000
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 1935 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯17------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2025 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2025 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2025 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2025 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2025 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯18------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -1000
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2115 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯19------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2150 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯20------------------------------------
+
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -235
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -390
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -790
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -1000
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2185 100 -1210
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+#---街灯21------------------------------------
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2275 100 870
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2275 100 180
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2275 100 40
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2275 100 -510
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 12	# [12]街灯
+	POS = 2275 100 -650
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#---------------------------------------
+
+
+#---広場------------------------------------
+MODELSET
+	TYPE = 11	# [11]噴水
+	POS = 1000 105 110
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 930 100 110
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1070 100 110
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1000 100 180
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1000 100 40
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 850 100 110
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 1150 100 110
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 1000 100 240
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 4	# [4]柵
+	POS = 1000 100 -20
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+
+#---家1------------------------------------X600Z310の変動
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 670
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 610
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 550
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 495 100 560
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 674
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 698 100 675
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 674
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 544
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 695 100 543
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 544
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 668
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 608
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 548
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 900 100 660
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家2------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 670
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 610
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 550
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1095 100 560
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 674
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1298 100 675
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 674
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 544
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1295 100 543
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 544
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 668
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 608
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 548
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1500 100 660
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家3------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 360
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 300
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 240
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 495 100 250
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 364
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 698 100 365
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 364
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 234
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 695 100 233
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 234
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 358
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 298
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 232
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 900 100 350
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家4------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 360
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 300
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 240
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1095 100 250
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 364
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1298 100 365
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 364
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 234
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1295 100 233
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 234
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 358
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 298
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 238
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1500 100 350
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+
+
+#---家5------------------------------------Z690の変動
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -20
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -80
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -140
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 495 100 -130
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 -16
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 698 100 -15
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 -16
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 -146
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 695 100 -147
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 -146
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 8	# [8]花壇
+	POS = 516 100 -182
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -22
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -82
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -142
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 900 100 -30
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家6------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -20
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -80
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -140
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1095 100 -130
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -16
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1298 100 -15
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 -16
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -146
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1295 100 -147
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 -146
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 -22
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 -82
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1470 100 -142
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1500 100 -30
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家7------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -330
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -390
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 525 100 -450
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 495 100 -440
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 -326
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 698 100 -325
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 -326
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 610 100 -456
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 695 100 -457
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 785 100 -456
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -332
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -392
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 870 100 -458
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 900 100 -340
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家8------------------------------------
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -330
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -390
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -390
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1125 100 -450
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1095 100 -440
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -326
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -326
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1298 100 -325
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1385 100 -326
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1480 100 -325
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 10	# [10]ベンチ
+	POS = 1500 100 -325
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+#--------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -456
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1210 100 -456
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1294 100 -421
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家9------------------------------------X255
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1770 100 -29
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1735 100 -83
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1735 100 -174
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1735 100 -297
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1735 100 -385
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1770 100 -441
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1805 100 -84
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1805 100 -172
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1805 100 -297
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1805 100 -387
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+#---家10------------------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2025 100 -29
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1990 100 -83
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1990 100 -174
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 1990 100 -297
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1990 100 -385
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2025 100 -441
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2060 100 -84
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2060 100 -172
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2060 100 -297
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2060 100 -387
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+
+
+#---家11------------------------------------
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2280 100 -29
+	ROT = 0 180 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2245 100 -83
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2245 100 -174
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2245 100 -297
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2245 100 -385
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2280 100 -441
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2315 100 -84
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2315 100 -172
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 16	# [16]家0
+	POS = 2315 100 -297
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 2315 100 -387
+	ROT = 0 -90 0
+	SHADOW = 0
+END_MODELSET
+#---------------------------------------
+# 移動制限用の家群(駅横)
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1760 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1710 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1660 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1610 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1560 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1510 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1460 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1410 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1360 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1310 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1260 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+MODELSET
+	TYPE = 17	# [17]家1
+	POS = 1210 100 -1300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+
+#-----------------------------------------
+#3番目にX方向に+側
+
+MODELSET
+	TYPE = 34	# [34]透明壁
+	POS = 1765 100 -235
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+
+#-----------------------------------------
+
+#-----------------------------------------
+#2番目にX方向に+側
+
+MODELSET
+	TYPE = 34	# [34]透明壁
+	POS = 2025 100 -235
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+#-----------------------------------------
+
+#-----------------------------------------
+#1番X方向に+側の家
+
+MODELSET
+	TYPE = 34	# [34]透明壁
+	POS = 2280 100 -235
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+
+#=================================
+#川に一番近い家群
+
+#----------------------------------------
+#1番駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 700 100 -395
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+#2番に駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 700 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+#3番に駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 700 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+#4番に駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 700 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+#=================================
+
+#=================================
+#川から2ばんめの家群
+#----------------------------------------
+#便利屋の横
+#MODELSET
+#	TYPE = 36	# [36]透明壁
+#	POS = 1200 100 -420
+#	ROT = 0 0 0
+#	SHADOW = 0
+#END_MODELSET
+
+#----------------------------------------
+#便利屋の後ろ
+#MODELSET
+#	TYPE = 37	# [37]透明壁
+#	POS = 1270 100 -325
+#	ROT = 0 0 0
+#	SHADOW = 0
+#END_MODELSET
+
+#----------------------------------------
+#便利屋の1つ奥
+
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 1285 100 -80
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+#3番に駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 1285 100 300
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#----------------------------------------
+#4番に駅に近い横向きの家群
+MODELSET
+	TYPE = 35	# [35]透明壁
+	POS = 1285 100 610
+	ROT = 0 0 0
+	SHADOW = 0
+END_MODELSET
+
+#===========================
+# 駅横の何もないエリアを塞ぐ壁
+
+MODELSET
+	TYPE = 34	# [34]透明壁
+	POS = 1275 100 -1415
+	ROT = 0 90 0
+	SHADOW = 0
+END_MODELSET
+
+#------------------------------------------------------------------------------
+# アイテム設置
+#  
+#  ITEMTYPE : アイテムの種類(0～4が通常,5～9が間違い)
+#  VISIBLE : 各プレイヤーへの可視状態
+#  (0 -> 各プレイヤーが視認可能
+#   1 -> 少女   (PLAYERTYPE_GIRL)  のみ視認可能
+#   2 -> ネズミ (PLAYERTYPE_MOUSE) のみ視認可能)
+#------------------------------------------------------------------------------
+ITEMSET
+	ITEMTYPE = 0				# [0]ネジ
+	POS = 1200.0 120.0 -400.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 2					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 2				# [2]大きな歯車
+	POS = 500.0 140.0 -1150.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 1					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 3				# [3]軸(シャフト)
+	POS = 1750.0 140.0 475.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 4				# [4]ばね
+	POS = 2090.0 140.0 470.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 5				# [5]古いねじ
+	POS = 1000.0 120.0 800.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 6				# [6]錆びた歯車
+	POS = 2230.0 120.0 480.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 7				# [7]欠けた歯車
+	POS = 1900.0 120.0 140.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+ITEMSET
+	ITEMTYPE = 8				# [8]曲がった軸
+	POS = 2150.0 120.0 -600.0	# 位置
+	ROT = 0 0 0					# 角度
+	VISIBLE = 0					# 可視状態
+END_ITEMSET
+
+#------------------------------------------------------------------------------
+# ビルボード配置情報
+#------------------------------------------------------------------------------
+
+
+#------------------------------------------------------------------------------
+# プレイヤー情報
+#------------------------------------------------------------------------------
+PLAYERSET
+	MOTION_FILENAME = data\\Motion\\motion.txt
+	POS = 0 0 0
+	ROT = 0 0 0
+END_PLAYERSET
+
+END_SCRIPT		# この行は絶対消さないこと！
